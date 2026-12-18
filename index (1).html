@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nerd Out</title>
+<meta name="description" content="Nerd Out: um diário de interesses e hobbies para trocar a rolagem infinita por tempo bem usado.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E🤓%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EEF0F8; --grid:#DDE1F0; --surface:#FFFFFF; --surface-2:#F6F7FC;
+  --ink:#1D2060; --ink-soft:#50548A; --line:#C8CDE6;
+  --hl:#FFE55C; --hl-ink:#1D2060; --mint:#A3EAD4; --mint-ink:#0E4B3B;
+  --danger:#C8372B; --focus:#3D46D6;
+  --display:"Bricolage Grotesque", "Avenir Next Condensed", "Arial Narrow", system-ui, sans-serif;
+  --serif:"Newsreader", "Iowan Old Style", Georgia, "Times New Roman", serif;
+  color-scheme: light;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --paper:#13152B; --grid:#1C1F3D; --surface:#1B1E3B; --surface-2:#22264A;
+    --ink:#E9EBFF; --ink-soft:#A8ADDA; --line:#343A68;
+    --hl:#FFE14A; --hl-ink:#1D2060; --mint:#3E9E85; --mint-ink:#F0FFF9;
+    --danger:#FF8F83; --focus:#A3AAFF;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#13152B; --grid:#1C1F3D; --surface:#1B1E3B; --surface-2:#22264A;
+  --ink:#E9EBFF; --ink-soft:#A8ADDA; --line:#343A68;
+  --hl:#FFE14A; --hl-ink:#1D2060; --mint:#3E9E85; --mint-ink:#F0FFF9;
+  --danger:#FF8F83; --focus:#A3AAFF;
+  color-scheme: dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{
+  margin:0; color:var(--ink); background-color:var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size:24px 24px;
+  font-family:var(--display); font-size:1rem; line-height:1.5;
+  font-variation-settings:"wdth" 100;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus); outline-offset:2px}
+[hidden]{display:none !important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- header ---------- */
+.top{
+  display:flex; align-items:center; gap:1.25rem;
+  max-width:1080px; margin:0 auto; padding:1rem 1.25rem .5rem;
+}
+.brand{
+  font-weight:800; font-size:1.6rem; letter-spacing:-.02em; text-decoration:none; color:var(--ink);
+  font-variation-settings:"wdth" 75; line-height:1; display:flex; align-items:center; gap:.4rem;
+}
+.brand .glasses{display:inline-block; width:1.9rem; height:1rem}
+.tabs{display:flex; gap:.25rem}
+.tabs a{
+  text-decoration:none; color:var(--ink-soft); font-weight:600; padding:.45rem .8rem; border-radius:999px;
+  display:flex; align-items:center; gap:.4rem;
+}
+.tabs a[aria-current="page"]{background:var(--ink); color:var(--paper)}
+.tabs a svg{width:18px;height:18px; display:none}
+.note{max-width:1080px; margin:0 auto; padding:0 1.25rem; color:var(--ink-soft); font-size:.9rem}
+.note:empty{display:none}
+
+main{max-width:1080px; margin:0 auto; padding:1rem 1.25rem 4rem}
+section.view{display:none}
+section.view.on{display:block}
+
+h1,h2,h3{margin:0; line-height:1.1; font-weight:800}
+h2{font-size:clamp(1.8rem,4vw,2.6rem); font-variation-settings:"wdth" 80; letter-spacing:-.02em}
+h3{font-size:1.2rem; font-weight:700}
+p{margin:0}
+.lead{color:var(--ink-soft); max-width:60ch; margin-top:.4rem}
+.block{margin-top:3rem}
+
+/* ---------- buttons & fields ---------- */
+.btn{
+  border:2px solid var(--ink); background:var(--ink); color:var(--paper);
+  font-weight:700; padding:.6rem 1.1rem; border-radius:12px; cursor:pointer; line-height:1.2;
+  display:inline-flex; align-items:center; gap:.45rem;
+}
+.btn:hover{filter:brightness(1.15)}
+.btn:disabled{opacity:.5; cursor:not-allowed}
+.btn.ghost{background:transparent; color:var(--ink)}
+.btn.ghost:hover{background:var(--surface-2); filter:none}
+.btn.small{padding:.35rem .7rem; font-size:.9rem; border-radius:9px; border-width:1.5px}
+.btn.danger{border-color:var(--danger); color:var(--danger); background:transparent}
+.btn.on-hl{background:var(--hl-ink); color:var(--hl); border-color:var(--hl-ink)}
+.btn.on-hl.ghost{background:transparent; color:var(--hl-ink)}
+.linkish{background:none; border:0; padding:0; color:var(--ink); text-decoration:underline; text-underline-offset:3px; cursor:pointer; font-weight:600}
+
+label.f{display:flex; flex-direction:column; gap:.3rem; font-weight:600; font-size:.95rem}
+label.f small{font-weight:400; color:var(--ink-soft)}
+input[type=text],input[type=number],input[type=search],select,textarea{
+  background:var(--surface); border:1.5px solid var(--line); border-radius:10px; padding:.6rem .75rem; width:100%;
+  font-weight:400;
+}
+textarea{font-family:var(--serif); font-size:1.08rem; line-height:1.65; resize:vertical; min-height:7rem}
+input::placeholder,textarea::placeholder{color:var(--ink-soft); opacity:.8}
+.formgrid{display:grid; gap:.9rem; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); align-items:end}
+.formgrid .wide{grid-column:1/-1}
+.panel{background:var(--surface); border:1.5px solid var(--line); border-radius:18px; padding:1.25rem}
+.row{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center}
+
+.chip{
+  border:1.5px solid var(--line); background:var(--surface); border-radius:999px; padding:.35rem .8rem;
+  font-weight:600; font-size:.92rem; cursor:pointer;
+}
+.chip[aria-pressed="true"]{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+
+/* ---------- hoje / hero ---------- */
+.hero{display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:2.5rem; align-items:start; padding-top:1rem}
+.hero h1{
+  font-size:clamp(3rem,8.5vw,6.2rem); font-variation-settings:"wdth" 75; letter-spacing:-.035em; line-height:.92;
+}
+.hero .lead{font-size:1.1rem; margin-top:1rem}
+.timepick{margin-top:1.6rem}
+.timepick p{font-weight:700; margin-bottom:.5rem}
+.timepick .chip{font-size:1rem; padding:.45rem 1rem}
+.hero .go{margin-top:1.25rem; font-size:1.1rem; padding:.8rem 1.4rem}
+.stats{margin-top:1.75rem; font-family:var(--serif); font-size:1.12rem; line-height:1.6; max-width:46ch}
+.stats strong{font-family:var(--display); font-weight:800}
+
+.challenge{
+  position:relative; background:var(--hl); color:var(--hl-ink);
+  padding:2rem 1.75rem 1.6rem;
+  clip-path:polygon(1.5% 3%, 30% 0, 62% 2.5%, 99% .5%, 100% 52%, 98.5% 97%, 70% 100%, 35% 97.5%, 0 100%, .8% 48%);
+  transform:rotate(-1.2deg);
+  min-height:280px; display:flex; flex-direction:column; gap:.9rem;
+}
+.challenge.empty{background:transparent; color:var(--ink); border:2px dashed var(--line); clip-path:none; transform:none; border-radius:18px; justify-content:center}
+.challenge .kicker{font-weight:700; font-size:.95rem; opacity:.85}
+.challenge h3{font-size:clamp(1.6rem,3vw,2.1rem); font-variation-settings:"wdth" 80; letter-spacing:-.02em}
+.challenge .instr{font-family:var(--serif); font-size:1.15rem; line-height:1.55}
+.challenge .mat{font-size:.95rem}
+.challenge .clock{font-size:clamp(3rem,7vw,4.5rem); font-weight:800; font-variant-numeric:tabular-nums; font-variation-settings:"wdth" 75; line-height:1}
+.challenge textarea{background:rgba(255,255,255,.7); border-color:rgba(29,32,96,.3); color:var(--hl-ink); min-height:5rem}
+.challenge .row{margin-top:auto}
+.land{animation:land .45s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes land{from{transform:rotate(-5deg) translateY(14px); opacity:0} to{transform:rotate(-1.2deg); opacity:1}}
+
+/* suggestions */
+.sugg-head{display:flex; flex-wrap:wrap; gap:1rem; justify-content:space-between; align-items:end}
+.sugg-controls{margin-top:1.2rem; display:grid; gap:.9rem}
+.sugg-grid{margin-top:1.5rem; display:grid; gap:1rem; grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.sugg{background:var(--surface); border:1.5px solid var(--line); border-radius:16px; padding:1.1rem 1.15rem; display:flex; flex-direction:column; gap:.6rem}
+.sugg .type{display:inline-block; align-self:flex-start; font-weight:700; font-size:.85rem; padding:.15rem .6rem; border-radius:6px; background:var(--surface-2); border:1px solid var(--line)}
+.sugg .type.t-receita{background:var(--hl); color:var(--hl-ink); border-color:transparent}
+.sugg .type.t-projeto{background:var(--mint); color:var(--mint-ink); border-color:transparent}
+.sugg .desc{font-family:var(--serif); font-size:1.05rem; line-height:1.55}
+.sugg ul{margin:0; padding-left:1.1rem; font-size:.95rem}
+.sugg .meta{color:var(--ink-soft); font-size:.9rem}
+.sugg .row{margin-top:auto; padding-top:.3rem}
+.status{color:var(--ink-soft); margin-top:1rem; min-height:1.5em}
+
+/* lists */
+.list{display:grid; gap:.8rem; margin-top:1.25rem}
+.item{background:var(--surface); border:1.5px solid var(--line); border-radius:14px; padding:1rem 1.1rem}
+.item-top{display:flex; gap:.75rem; align-items:flex-start; justify-content:space-between}
+.item h3{font-size:1.15rem}
+.item .sub{color:var(--ink-soft); font-size:.92rem; margin-top:.15rem}
+.item .body{font-family:var(--serif); font-size:1.08rem; line-height:1.65; margin-top:.6rem; white-space:pre-wrap; max-width:68ch}
+.item ul{margin:.5rem 0 0; padding-left:1.1rem}
+.empty-state{border:2px dashed var(--line); border-radius:16px; padding:1.5rem; color:var(--ink-soft); margin-top:1.25rem}
+.empty-state strong{color:var(--ink)}
+
+.cat-group{margin-top:1.5rem}
+.cat-group > p{font-weight:700; margin-bottom:.5rem}
+.interest-grid{display:grid; gap:.7rem; grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+
+.badge{white-space:nowrap; flex-shrink:0; display:inline-block; font-size:.82rem; font-weight:700; padding:.12rem .55rem; border-radius:999px; border:1.5px solid var(--line)}
+.badge.andamento{background:var(--mint); color:var(--mint-ink); border-color:transparent}
+.badge.comecando{background:var(--hl); color:var(--hl-ink); border-color:transparent}
+.badge.concluido{background:var(--ink); color:var(--paper); border-color:transparent}
+
+.hobby-grid{display:grid; gap:1rem; grid-template-columns:repeat(auto-fill,minmax(300px,1fr)); margin-top:1.25rem}
+.next{margin-top:.75rem; padding:.6rem .75rem; background:var(--surface-2); border-radius:10px; font-size:.95rem}
+.next b{display:block; font-size:.85rem; color:var(--ink-soft); font-weight:600}
+.log{margin-top:.6rem; font-size:.92rem; color:var(--ink-soft); display:grid; gap:.25rem}
+.log span{color:var(--ink)}
+.hobby-actions{display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.9rem; align-items:center}
+.hobby-actions select{width:auto; padding:.35rem .55rem; font-size:.9rem}
+
+.etype{font-weight:700}
+.filters{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin-top:1.5rem}
+.filters input{max-width:260px}
+.seg{display:inline-flex; border:1.5px solid var(--ink); border-radius:12px; overflow:hidden}
+.seg button{border:0; background:transparent; padding:.45rem .9rem; font-weight:700; cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink); color:var(--paper)}
+
+dialog{border:1.5px solid var(--line); border-radius:18px; padding:1.4rem; background:var(--surface); color:var(--ink); width:min(520px, calc(100vw - 2rem))}
+dialog::backdrop{background:rgba(19,21,43,.45)}
+dialog form{display:grid; gap:.9rem}
+
+.toast{
+  position:fixed; left:50%; bottom:calc(1.25rem + env(safe-area-inset-bottom,0px)); transform:translateX(-50%) translateY(150%);
+  background:var(--ink); color:var(--paper); padding:.7rem 1.1rem; border-radius:12px; font-weight:600; z-index:50;
+  transition:transform .25s ease, opacity .25s ease; max-width:calc(100vw - 2rem);
+  opacity:0; visibility:hidden; pointer-events:none;
+}
+.toast.show{transform:translateX(-50%) translateY(0); opacity:1; visibility:visible}
+
+.foot{margin-top:4rem; padding-top:1.25rem; border-top:1.5px solid var(--line); color:var(--ink-soft); font-size:.92rem; display:grid; gap:.75rem}
+.foot p{max-width:62ch}
+
+/* ---------- responsive ---------- */
+@media (max-width: 820px){
+  .hero{grid-template-columns:1fr; gap:2rem}
+  .challenge.empty{display:none}
+}
+@media (max-width: 700px){
+  .top{padding:.8rem 1rem .25rem}
+  main{padding:.75rem 1rem calc(6rem + env(safe-area-inset-bottom,0px))}
+  .tabs{
+    position:fixed; left:0; right:0; bottom:0; z-index:20; justify-content:space-around; gap:0;
+    background:var(--surface); border-top:1.5px solid var(--line);
+    padding:.35rem .25rem calc(.35rem + env(safe-area-inset-bottom,0px));
+  }
+  .tabs a{flex-direction:column; gap:.1rem; font-size:.78rem; padding:.35rem .5rem; border-radius:12px; flex:1; text-align:center}
+  .tabs a svg{display:block}
+  .toast{bottom:calc(5.5rem + env(safe-area-inset-bottom,0px))}
+  .challenge{padding:1.6rem 1.25rem 1.3rem}
+}
+@media (prefers-reduced-motion: reduce){
+  .land{animation:none}
+  .toast{transition:none}
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#hoje" aria-label="Nerd Out, início">
+    <svg class="glasses" viewBox="0 0 38 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3"><rect x="2" y="3" width="13" height="12" rx="3"/><rect x="23" y="3" width="13" height="12" rx="3"/><path d="M15 8h8"/></g></svg>
+    Nerd Out
+  </a>
+  <nav class="tabs" aria-label="Seções">
+    <a href="#hoje"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg>Hoje</a>
+    <a href="#interesses"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg>Interesses</a>
+    <a href="#hobbies"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20l6-6M14 4l6 6-8 8-6-6z"/></svg>Hobbies</a>
+    <a href="#diario"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 3h11a3 3 0 013 3v15H8a3 3 0 01-3-3z"/><path d="M5 18a3 3 0 013-3h11"/></svg>Diário</a>
+  </nav>
+</header>
+<p class="note" id="syncNote" role="status"></p>
+
+<main>
+<!-- ============ HOJE ============ -->
+<section class="view" id="v-hoje" aria-labelledby="h-hoje">
+  <div class="hero">
+    <div>
+      <h1 id="h-hoje">Ia abrir o TikTok?</h1>
+      <p class="lead">Troca por um desafio do tamanho do tempo que você tem. Sem algoritmo, só você e alguma coisa que te deixa curioso.</p>
+      <div class="timepick">
+        <p id="tp-label">Quanto tempo você tem agora?</p>
+        <div class="row" role="group" aria-labelledby="tp-label" id="timePick">
+          <button class="chip" data-min="5" aria-pressed="false">5 min</button>
+          <button class="chip" data-min="15" aria-pressed="true">15 min</button>
+          <button class="chip" data-min="30" aria-pressed="false">30 min</button>
+          <button class="chip" data-min="60" aria-pressed="false">1 hora</button>
+        </div>
+      </div>
+      <button class="btn go" id="askChallenge">Me dá um desafio</button>
+      <p class="stats" id="stats"></p>
+    </div>
+    <div id="challenge" aria-live="polite"></div>
+  </div>
+
+  <div class="block" id="suggestions">
+    <div class="sugg-head">
+      <div>
+        <h2>Sugestões para você</h2>
+        <p class="lead">Temas para estudar, receitas para testar, projetos para criar e experiências para viver, a partir do que você gosta.</p>
+      </div>
+    </div>
+    <div class="sugg-controls">
+      <div class="row" role="group" aria-label="Tipo de sugestão" id="suggType">
+        <button class="chip" data-t="tudo" aria-pressed="true">Um pouco de tudo</button>
+        <button class="chip" data-t="estudar" aria-pressed="false">Para estudar</button>
+        <button class="chip" data-t="receita" aria-pressed="false">Receitas</button>
+        <button class="chip" data-t="projeto" aria-pressed="false">Projetos</button>
+        <button class="chip" data-t="experiencia" aria-pressed="false">Experiências</button>
+        <button class="btn small ghost" id="genSugg" style="margin-left:auto">Mostrar outras</button>
+      </div>
+    </div>
+    <p class="status" id="suggStatus" role="status"></p>
+    <div class="sugg-grid" id="suggGrid"></div>
+  </div>
+</section>
+
+<!-- ============ INTERESSES ============ -->
+<section class="view" id="v-interesses" aria-labelledby="h-int">
+  <h2 id="h-int">Seus interesses</h2>
+  <p class="lead">Os assuntos que você quer explorar. Quanto mais específico, melhores ficam as sugestões e os desafios.</p>
+  <form class="panel block" id="intForm" style="margin-top:1.5rem">
+    <div class="formgrid">
+      <label class="f">Assunto
+        <input type="text" id="intName" maxlength="80" placeholder="Ex.: Mitologia nórdica" required autocomplete="off">
+      </label>
+      <label class="f">Categoria
+        <select id="intCat"></select>
+      </label>
+      <label class="f wide">O que te atrai nisso? <small>Opcional</small>
+        <input type="text" id="intNote" maxlength="200" autocomplete="off" placeholder="Ex.: as histórias de Loki e a relação com os jogos que eu jogava">
+      </label>
+    </div>
+    <div class="row" style="margin-top:1rem; justify-content:space-between">
+      <div class="row" id="intIdeas" aria-label="Ideias rápidas"></div>
+      <button class="btn" type="submit">Adicionar interesse</button>
+    </div>
+  </form>
+  <div id="intList"></div>
+</section>
+
+<!-- ============ HOBBIES ============ -->
+<section class="view" id="v-hobbies" aria-labelledby="h-hob">
+  <h2 id="h-hob">Hobbies em andamento</h2>
+  <p class="lead">O que você está praticando de verdade. Registre cada sessão e deixe anotado o próximo passo, para nunca começar do zero.</p>
+  <form class="panel" id="hobForm" style="margin-top:1.5rem">
+    <div class="formgrid">
+      <label class="f">Hobby
+        <input type="text" id="hobName" maxlength="80" placeholder="Ex.: Pão de fermentação natural" required autocomplete="off">
+      </label>
+      <label class="f">Categoria
+        <select id="hobCat"></select>
+      </label>
+      <label class="f wide">Próximo passo <small>Opcional</small>
+        <input type="text" id="hobNext" maxlength="160" autocomplete="off" placeholder="Ex.: alimentar o fermento por 5 dias seguidos">
+      </label>
+    </div>
+    <div class="row" style="margin-top:1rem; justify-content:flex-end">
+      <button class="btn" type="submit">Começar hobby</button>
+    </div>
+  </form>
+  <div class="row" style="margin-top:1.5rem" role="group" aria-label="Filtrar hobbies" id="hobFilter">
+    <button class="chip" data-s="ativos" aria-pressed="true">Ativos</button>
+    <button class="chip" data-s="pausado" aria-pressed="false">Pausados</button>
+    <button class="chip" data-s="concluido" aria-pressed="false">Concluídos</button>
+  </div>
+  <div id="hobList"></div>
+</section>
+
+<!-- ============ DIÁRIO ============ -->
+<section class="view" id="v-diario" aria-labelledby="h-dia">
+  <h2 id="h-dia">Diário</h2>
+  <p class="lead">Descobertas que você quer guardar, reflexões sobre o que está aprendendo e os desafios que você topou.</p>
+  <form class="panel" id="entForm" style="margin-top:1.5rem">
+    <div class="row" style="justify-content:space-between">
+      <div class="seg" role="group" aria-label="Tipo de registro" id="entType">
+        <button type="button" data-t="reflexao" aria-pressed="true">Reflexão</button>
+        <button type="button" data-t="descoberta" aria-pressed="false">Descoberta</button>
+      </div>
+      <button type="button" class="linkish" id="promptBtn">Me dá uma pergunta</button>
+    </div>
+    <div class="formgrid" style="margin-top:1rem">
+      <label class="f">Título <small>Opcional</small>
+        <input type="text" id="entTitle" maxlength="100" autocomplete="off">
+      </label>
+      <label class="f">Categoria
+        <select id="entCat"></select>
+      </label>
+      <label class="f wide"><span id="entBodyLabel">O que passou pela sua cabeça?</span>
+        <textarea id="entBody" maxlength="6000" required></textarea>
+      </label>
+    </div>
+    <div class="row" style="margin-top:1rem; justify-content:flex-end">
+      <button class="btn" type="submit">Salvar no diário</button>
+    </div>
+  </form>
+  <div class="filters">
+    <div class="row" role="group" aria-label="Filtrar registros" id="entFilter">
+      <button class="chip" data-f="tudo" aria-pressed="true">Tudo</button>
+      <button class="chip" data-f="descoberta" aria-pressed="false">Descobertas</button>
+      <button class="chip" data-f="reflexao" aria-pressed="false">Reflexões</button>
+      <button class="chip" data-f="desafio" aria-pressed="false">Desafios</button>
+    </div>
+    <label class="sr" for="entSearch">Buscar no diário</label>
+    <input type="search" id="entSearch" placeholder="Buscar no diário" autocomplete="off">
+  </div>
+  <div id="entList"></div>
+</section>
+<footer class="foot">
+  <p>Seus registros ficam salvos só neste navegador. Faça um backup de vez em quando para não perder nada ao trocar de aparelho ou limpar os dados do navegador.</p>
+  <div class="row">
+    <button class="btn small ghost" id="exportBtn">Baixar backup</button>
+    <button class="btn small ghost" id="importBtn">Restaurar backup</button>
+    <input type="file" id="importFile" accept="application/json,.json" hidden>
+  </div>
+</footer>
+</main>
+
+<dialog id="sessDlg" aria-labelledby="sessTitle">
+  <form id="sessForm">
+    <h3 id="sessTitle">Registrar sessão</h3>
+    <p class="lead" id="sessSub" style="margin-top:-.4rem"></p>
+    <label class="f">Quanto tempo? <small>Em minutos, opcional</small>
+      <input type="number" id="sessMin" min="0" max="1440" step="5" inputmode="numeric">
+    </label>
+    <label class="f">O que você fez?
+      <textarea id="sessNote" maxlength="1000" style="min-height:5rem"></textarea>
+    </label>
+    <label class="f">Próximo passo
+      <input type="text" id="sessNext" maxlength="160" autocomplete="off">
+    </label>
+    <div class="row" style="justify-content:flex-end">
+      <button type="button" class="btn ghost" id="sessCancel">Cancelar</button>
+      <button type="submit" class="btn">Salvar sessão</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+"use strict";
+
+/* ------------------------------------------------------------------ data */
+const CATS = [
+  {id:"series",   nome:"Séries e filmes",   ic:"📺"},
+  {id:"livros",   nome:"Livros",            ic:"📚"},
+  {id:"culinaria",nome:"Culinária",         ic:"🍳"},
+  {id:"mitologia",nome:"Mitologia",         ic:"🐉"},
+  {id:"historia", nome:"História",          ic:"🏛️"},
+  {id:"arte",     nome:"Arte",              ic:"🎨"},
+  {id:"musica",   nome:"Música",            ic:"🎵"},
+  {id:"manuais",  nome:"Trabalhos manuais", ic:"🧶"},
+  {id:"ciencia",  nome:"Ciência",           ic:"🔬"},
+  {id:"jogos",    nome:"Jogos de tabuleiro",ic:"🎲"},
+  {id:"natureza", nome:"Natureza",          ic:"🌿"},
+  {id:"outro",    nome:"Outro",             ic:"✨"},
+];
+const CAT = Object.fromEntries(CATS.map(c => [c.id, c]));
+const catLabel = id => CAT[id] ? `${CAT[id].ic} ${CAT[id].nome}` : "";
+
+const IDEAS = [
+  ["Mitologia nórdica","mitologia"],["Pão de fermentação natural","culinaria"],["Roma Antiga","historia"],
+  ["Bordado livre","manuais"],["Jazz dos anos 50","musica"],["Ficção científica clássica","livros"],
+];
+
+const LOCAL_CHALLENGES = [
+  {c:"geral",m:5,t:"Janela de observador",i:"Olhe pela janela e anote cinco detalhes que você nunca tinha reparado. Um deles pode virar tema de pesquisa depois."},
+  {c:"geral",m:5,t:"Três perguntas",i:"Escreva três perguntas sobre qualquer assunto que você gostaria de saber responder. Guarde para a próxima sessão."},
+  {c:"geral",m:15,t:"Caminhada sem fone",i:"Dê uma volta no quarteirão sem música nem podcast. Na volta, escreva a coisa mais curiosa que viu."},
+  {c:"geral",m:30,t:"Gaveta esquecida",i:"Organize uma gaveta e separe um objeto esquecido. Conte a história dele no diário."},
+  {c:"series",m:5,t:"Cena favorita",i:"Descreva de memória sua cena favorita de uma série e anote por que ela funciona tão bem."},
+  {c:"series",m:15,t:"Roteiro de bolso",i:"Escreva a sinopse de um episódio inédito da sua série favorita em até dez linhas."},
+  {c:"series",m:30,t:"Elenco dos sonhos",i:"Escolha um livro que nunca virou série e monte no papel o elenco, a música de abertura e o primeiro episódio."},
+  {c:"livros",m:15,t:"Dez páginas",i:"Leia dez páginas de um livro parado na estante e copie à mão a frase que mais chamou sua atenção.",mat:"Um livro e caneta"},
+  {c:"livros",m:30,t:"Capa nova",i:"Desenhe uma capa alternativa para o livro que você está lendo, sem olhar a original."},
+  {c:"livros",m:60,t:"Capítulo inteiro",i:"Leia um capítulo inteiro em um canto diferente da casa, com o celular em outro cômodo."},
+  {c:"culinaria",m:5,t:"Inventário da despensa",i:"Liste cinco ingredientes que você tem agora e pense em um prato que use pelo menos três deles."},
+  {c:"culinaria",m:15,t:"Tempero da casa",i:"Misture um tempero seco caseiro com o que tiver, como sal, ervas, páprica e alho, e anote a proporção que mais gostou."},
+  {c:"culinaria",m:30,t:"Molho do zero",i:"Prepare um molho simples do zero, como vinagrete, pesto ou molho de tomate, provando e ajustando o sal no fim."},
+  {c:"culinaria",m:60,t:"Prato de outro país",i:"Cozinhe algo de uma culinária que você nunca preparou, usando só o que já tem em casa."},
+  {c:"mitologia",m:5,t:"Criatura do dia",i:"Escolha um deus ou criatura de qualquer mitologia e escreva tudo o que você lembra dele. Depois anote o que quer descobrir."},
+  {c:"mitologia",m:15,t:"Mitos paralelos",i:"Compare dois mitos de criação, dilúvio ou herói de culturas diferentes em uma lista de semelhanças e diferenças."},
+  {c:"mitologia",m:30,t:"Seu próprio panteão",i:"Invente um deus para algo moderno, como o Wi‑Fi ou o trânsito, com nome, símbolo e um pequeno mito de origem."},
+  {c:"historia",m:5,t:"Linha do tempo de cabeça",i:"Escreva de memória cinco acontecimentos de um século que te interessa, em ordem. Depois confira o que acertou."},
+  {c:"historia",m:15,t:"Objeto com passado",i:"Pegue um objeto antigo da casa e pergunte a alguém da família de onde ele veio. Anote a história."},
+  {c:"historia",m:30,t:"Carta do passado",i:"Escreva uma carta como se você fosse uma pessoa comum vivendo num período histórico que você adora."},
+  {c:"arte",m:5,t:"Contorno cego",i:"Desenhe sua mão sem olhar para o papel e sem levantar a caneta. O resultado torto é o objetivo.",mat:"Papel e caneta"},
+  {c:"arte",m:15,t:"Paleta da janela",i:"Monte uma paleta com as cores que você vê da janela, usando lápis, tinta ou recortes de revista."},
+  {c:"arte",m:30,t:"Natureza-morta",i:"Arrume três objetos da cozinha na mesa e desenhe a composição observando onde caem a luz e a sombra."},
+  {c:"musica",m:5,t:"Ritmo na mesa",i:"Crie um ritmo de quatro tempos batendo na mesa e repita até conseguir variar sem perder o compasso."},
+  {c:"musica",m:15,t:"Escuta atenta",i:"Ouça uma música de olhos fechados e anote cada instrumento que conseguir identificar."},
+  {c:"musica",m:60,t:"Álbum inteiro",i:"Ouça um álbum completo de um gênero que você não conhece, sem pular faixas e sem fazer outra coisa."},
+  {c:"manuais",m:15,t:"Dobradura",i:"Faça um tsuru ou outra dobradura simples com qualquer folha de papel.",mat:"Uma folha quadrada"},
+  {c:"manuais",m:30,t:"Conserto pendente",i:"Resolva aquele pequeno conserto que está esperando: um botão, uma costura, uma alça solta."},
+  {c:"manuais",m:60,t:"Primeiro ponto",i:"Aprenda um ponto básico de bordado, crochê ou tricô e faça uma amostra de dez centímetros."},
+  {c:"ciencia",m:15,t:"Química de cozinha",i:"Use água do cozimento de repolho roxo como indicador e teste vinagre, bicarbonato e sabão. Anote as cores."},
+  {c:"ciencia",m:30,t:"Céu da noite",i:"Saia à noite e tente identificar uma constelação ou planeta. Desenhe a posição do que viu."},
+  {c:"jogos",m:15,t:"Paciência de verdade",i:"Jogue uma partida de paciência com um baralho físico.",mat:"Um baralho"},
+  {c:"jogos",m:30,t:"Regra da casa",i:"Crie uma regra nova para um jogo que você já conhece e teste com alguém."},
+  {c:"natureza",m:15,t:"Inventário verde",i:"Encontre cinco plantas diferentes perto de casa, fotografe ou desenhe, e depois descubra o nome de cada uma."},
+  {c:"natureza",m:30,t:"Muda nova",i:"Plante um feijão no algodão ou replante uma muda e comece um registro do crescimento no diário."},
+];
+
+const PROMPTS = [
+  "O que você descobriu esta semana que gostaria de contar para alguém?",
+  "Qual momento recente fez o tempo passar sem você perceber?",
+  "Que assunto você explorava quando era criança e deixou de lado? Por quê?",
+  "O que você faria com uma tarde inteira sem celular?",
+  "Qual hobby deixa sua cabeça mais leve, e o que ele tem de diferente?",
+  "O que você aprendeu errando em algum hobby?",
+  "Se pudesse estudar um único tema por um ano, qual seria?",
+  "Que cheiro, som ou sabor te lembrou de alguma coisa hoje?",
+  "Qual foi a última vez que você ficou realmente curioso? Sobre o quê?",
+];
+
+
+const SUGG_LIB = [
+  {c:"series",t:"estudar",titulo:"Como uma série é escrita",d:"Entenda a estrutura em atos e o arco de temporada usando uma série que você já ama. Depois disso, você nunca mais assiste do mesmo jeito.",p:["Escolha um episódio favorito","Anote no papel os momentos em que a história muda de rumo","Compare com a estrutura clássica de três atos"],tempo:"1 h"},
+  {c:"series",t:"receita",titulo:"Lámen caseiro de anime",d:"Recrie a tigela que aparece em tantos animes, numa versão possível em casa e muito mais gostosa que o instantâneo.",p:["Caldo: frango, alho, gengibre e shoyu fervendo por 40 min","Macarrão tipo lámen cozido à parte","Ovo cozido por 6 min e marinado no shoyu","Monte com cebolinha, milho e gergelim"],tempo:"1 h"},
+  {c:"series",t:"projeto",titulo:"Fanzine da sua série favorita",d:"Um zine de oito páginas feito com uma única folha A4 dobrada, cheio de teorias, personagens e cenas desenhadas à mão.",p:["Dobre e corte uma A4 no formato de zine","Defina um tema para cada página","Escreva, desenhe e cole recortes"],tempo:"2 h"},
+  {c:"series",t:"experiencia",titulo:"Cineclube em casa",d:"Assista a um episódio ou filme com alguém, com os celulares em outro cômodo, e conversem por 20 minutos depois.",p:["Escolha a obra e convide uma pessoa","Combine três perguntas para discutir no fim","Anote no diário a melhor ideia da conversa"],tempo:"2 h"},
+
+  {c:"livros",t:"estudar",titulo:"A jornada do herói",d:"O padrão descrito por Joseph Campbell aparece em mitos antigos e em best-sellers atuais. Aprenda as etapas e procure nos livros que você leu.",p:["Leia um resumo das 12 etapas da jornada","Mapeie um livro que você já leu","Encontre uma história que quebra o padrão"],tempo:"1 h"},
+  {c:"livros",t:"receita",titulo:"Scones para um chá à Jane Austen",d:"O lanche clássico dos romances ingleses é rápido de fazer e combina com uma tarde de leitura.",p:["2 xícaras de farinha, 1 colher de fermento, pitada de sal e 2 colheres de açúcar","Esfarele 80 g de manteiga gelada na mistura","Junte cerca de 3/4 de xícara de leite até formar massa","Corte em discos e asse a 200 °C por 15 min"],tempo:"40 min"},
+  {c:"livros",t:"projeto",titulo:"Diário de leitura ilustrado",d:"Um caderno com uma página por livro: frase favorita, um desenho, uma nota e o que ele mudou em você.",p:["Escolha um caderno só para isso","Crie um modelo de página que você goste","Preencha com o último livro que leu"],tempo:"30 min por livro"},
+  {c:"livros",t:"experiencia",titulo:"Sebo sem lista",d:"Vá a um sebo e escolha um livro apenas pela primeira frase, sem olhar título nem autor antes.",p:["Separe um valor pequeno para gastar","Leia a primeira frase de dez livros","Leve o que te deixou mais curioso"],tempo:"1 h"},
+
+  {c:"culinaria",t:"estudar",titulo:"A ciência da fermentação",d:"Pão, iogurte, kombucha e chucrute funcionam pelo mesmo princípio. Entenda o que os microrganismos fazem e por que isso deixa a comida mais saborosa.",p:["Leia sobre fermentação lática e alcoólica","Liste os fermentados que você já come","Escolha um para fazer em casa"],tempo:"1 h"},
+  {c:"culinaria",t:"receita",titulo:"Focaccia de geladeira",d:"Quase sem sova: o tempo na geladeira faz o trabalho. Resultado de padaria com pouquíssimo esforço.",p:["500 g de farinha, 400 ml de água, 10 g de sal e 3 g de fermento seco","Misture, cubra e deixe na geladeira de 12 a 24 h","Espalhe na assadeira com bastante azeite e afunde os dedos na massa","Asse a 230 °C por cerca de 25 min"],tempo:"30 min + descanso"},
+  {c:"culinaria",t:"projeto",titulo:"Caderno de receitas da família",d:"Entreviste parentes sobre as receitas da infância e registre também as histórias por trás de cada prato.",p:["Escolha três pessoas da família","Pergunte a receita e de quem ela veio","Cozinhe uma delas e registre com foto ou desenho"],tempo:"algumas semanas"},
+  {c:"culinaria",t:"experiencia",titulo:"Feira sem lista",d:"Compre um ingrediente que você nunca usou e descubra como prepará-lo perguntando para quem vende.",p:["Vá à feira com um valor fixo","Escolha algo desconhecido","Peça uma dica de preparo e teste no mesmo dia"],tempo:"1 h"},
+
+  {c:"mitologia",t:"estudar",titulo:"Mitos tupi-guarani",d:"Tupã, Jaci, Guaraci, Curupira e Boitatá fazem parte de narrativas que ainda vivem no folclore brasileiro.",p:["Leia sobre Tupã, Jaci e Guaraci","Compare o Curupira com protetores da floresta de outras culturas","Anote os mitos que você ouvia na infância"],tempo:"1 h"},
+  {c:"mitologia",t:"receita",titulo:"Ambrosia, o doce dos deuses",d:"O nome vem da comida dos deuses gregos, mas a ambrosia mineira é feita com leite e ovos. Ótimo pretexto para pesquisar a origem do nome.",p:["1 litro de leite, 2 xícaras de açúcar e 5 ovos","Ferva o leite com o açúcar e algumas gotas de limão","Junte os ovos batidos sem mexer muito, para formar grumos","Cozinhe em fogo baixo até dourar, com cravo e canela"],tempo:"1 h 30"},
+  {c:"mitologia",t:"projeto",titulo:"Bestiário pessoal",d:"Um caderno de criaturas míticas de várias culturas, com desenho, origem, poderes e uma criatura inventada por você no fim.",p:["Escolha dez criaturas de mitologias diferentes","Faça uma página para cada uma","Invente a sua e escreva o mito dela"],tempo:"várias sessões"},
+  {c:"mitologia",t:"experiencia",titulo:"Noite de mitos",d:"Conte um mito em voz alta para alguém, sem ler, como faziam os contadores de histórias antigos.",p:["Escolha um mito curto e marcante","Ensaie contando de cabeça","Conte depois do jantar e peça um mito em troca"],tempo:"30 min"},
+
+  {c:"historia",t:"estudar",titulo:"O dia a dia na Roma Antiga",d:"Como vivia um romano comum: prédios de aluguel, banhos públicos, comida de rua e grafites nas paredes de Pompeia.",p:["Leia sobre as insulae e as termas","Procure os grafites de Pompeia traduzidos","Escreva um dia na vida de um romano"],tempo:"1 h"},
+  {c:"historia",t:"receita",titulo:"Moretum, o patê romano",d:"Uma pasta de queijo, alho e ervas descrita num poema do século I. Ainda hoje é um ótimo acompanhamento para pão.",p:["200 g de queijo branco firme ralado","2 dentes de alho, salsinha, coentro e um pouco de arruda ou hortelã","Amasse no pilão com azeite e um fio de vinagre","Sirva com pão rústico"],tempo:"20 min"},
+  {c:"historia",t:"projeto",titulo:"Árvore genealógica com histórias",d:"Mais do que nomes e datas: registre profissões, cidades de origem e casos contados pelos mais velhos.",p:["Comece por você e suba três gerações","Ligue para um parente e grave uma história","Desenhe a árvore numa folha grande"],tempo:"algumas semanas"},
+  {c:"historia",t:"experiencia",titulo:"Turista na própria cidade",d:"Visite o museu ou o centro histórico mais próximo como se estivesse viajando, com caderno na mão.",p:["Pesquise a história de um prédio antigo","Vá até lá e procure detalhes da época","Anote três coisas que você nunca tinha reparado"],tempo:"2 h"},
+
+  {c:"arte",t:"estudar",titulo:"Impressionismo em cinco quadros",d:"Monet, Renoir, Degas, Morisot e Pissarro mudaram a forma de pintar a luz. Aprenda o movimento olhando de perto cinco obras.",p:["Escolha uma obra de cada artista","Observe cada uma por dois minutos","Anote o que elas têm em comum"],tempo:"1 h"},
+  {c:"arte",t:"receita",titulo:"Biscoitos decorados com glacê",d:"Arte que se come: a massa é simples e o glacê vira tinta para desenhar.",p:["Massa: 200 g de manteiga, 1 xícara de açúcar, 1 ovo e 3 xícaras de farinha","Abra, corte em formatos e asse a 180 °C por 12 min","Glacê: 1 clara com cerca de 2 xícaras de açúcar de confeiteiro","Tinja com corante e decore com saco de confeitar"],tempo:"2 h"},
+  {c:"arte",t:"projeto",titulo:"Sketchbook de 30 dias",d:"Um desenho de dez minutos por dia durante um mês. A regra é não apagar nada.",p:["Escolha um caderno e uma caneta","Faça uma lista de 30 temas simples","Desenhe o primeiro hoje"],tempo:"10 min por dia"},
+  {c:"arte",t:"experiencia",titulo:"Desenhar em público",d:"Sente numa praça ou café e desenhe pessoas e lugares rapidamente, como fazem os urban sketchers.",p:["Leve caderno pequeno e caneta","Faça esboços de dois minutos","Escolha o melhor e capriche nele"],tempo:"1 h"},
+
+  {c:"musica",t:"estudar",titulo:"Como nasceu a bossa nova",d:"A batida do violão de João Gilberto, as harmonias de Tom Jobim e as letras de Vinicius mudaram a música do mundo no fim dos anos 50.",p:["Ouça o disco Chega de Saudade inteiro","Leia sobre o encontro dos três","Compare com o samba que veio antes"],tempo:"1 h"},
+  {c:"musica",t:"receita",titulo:"Moqueca com trilha de Caymmi",d:"Cozinhe um clássico baiano ouvindo Dorival Caymmi, que cantou o mar e a comida da Bahia.",p:["Peixe firme em postas, temperado com limão, alho e sal","Camadas de cebola, tomate, pimentão e coentro","Leite de coco e azeite de dendê por cima","Cozinhe tampado em fogo médio por 20 min"],tempo:"1 h"},
+  {c:"musica",t:"projeto",titulo:"Três acordes em 30 dias",d:"Com três acordes dá para tocar centenas de músicas. Escolha violão, ukulele ou teclado e pratique um pouco por dia.",p:["Aprenda os acordes de Dó, Sol e Fá (ou Lá menor)","Pratique a troca entre eles por cinco minutos","Escolha uma música simples como meta"],tempo:"15 min por dia"},
+  {c:"musica",t:"experiencia",titulo:"Música ao vivo de perto",d:"Vá a uma roda de samba, um sarau ou um show pequeno, onde dá para ver os músicos de perto.",p:["Procure eventos gratuitos na sua região","Vá sem filmar o show","Anote depois o momento que mais te marcou"],tempo:"uma noite"},
+
+  {c:"manuais",t:"estudar",titulo:"Sashiko, o remendo japonês",d:"Técnica de bordado com pontos retos e geométricos, criada para remendar roupas e que virou arte.",p:["Veja os padrões tradicionais, como o seigaiha","Separe linha grossa e uma agulha longa","Treine pontos retos num retalho"],tempo:"1 h"},
+  {c:"manuais",t:"receita",titulo:"Massinha de modelar caseira",d:"Uma receita de cozinha que não é para comer: massa macia para esculpir, ótima para destravar as mãos.",p:["2 xícaras de farinha e 1/2 xícara de sal","1 colher de óleo e cerca de 3/4 de xícara de água","Corante alimentício para colorir","Sove até ficar lisa e guarde em pote fechado"],tempo:"15 min"},
+  {c:"manuais",t:"projeto",titulo:"Caderno costurado à mão",d:"Encadernação japonesa simples, só com papel, agulha e linha. Vira um caderno lindo para este diário.",p:["Corte 20 folhas e duas capas do mesmo tamanho","Fure quatro buracos na lateral","Costure no padrão de encadernação japonesa"],tempo:"1 h 30"},
+  {c:"manuais",t:"experiencia",titulo:"Oficina presencial",d:"Faça uma aula avulsa de cerâmica, marcenaria, tear ou costura e aprenda com as mãos de alguém experiente.",p:["Procure oficinas de um dia na sua região","Escolha algo que você nunca tentou","Leve o que fizer para casa como lembrança"],tempo:"meio dia"},
+
+  {c:"ciencia",t:"estudar",titulo:"A vida de uma estrela",d:"Do nascimento numa nuvem de gás até virar anã branca ou buraco negro, e por que somos feitos de restos de estrelas.",p:["Leia sobre o ciclo de vida estelar","Descubra que tipo de estrela é o Sol","Desenhe as etapas num papel"],tempo:"1 h"},
+  {c:"ciencia",t:"receita",titulo:"Sorvete de saco",d:"Um experimento de química que termina em sobremesa: sal e gelo fazem o creme congelar em minutos.",p:["Saco pequeno: 1 xícara de leite, 2 colheres de açúcar e baunilha","Saco grande: gelo e 1/2 xícara de sal grosso","Coloque o pequeno, bem fechado, dentro do grande","Agite por 5 a 10 minutos usando um pano"],tempo:"20 min"},
+  {c:"ciencia",t:"projeto",titulo:"Diário da Lua",d:"Observe e desenhe a Lua todas as noites por um mês e descubra o ciclo das fases com os próprios olhos.",p:["Escolha um ponto fixo de observação","Desenhe a Lua e anote o horário","Compare o desenho com o calendário lunar no fim do mês"],tempo:"5 min por noite"},
+  {c:"ciencia",t:"experiencia",titulo:"Planetário ou observatório",d:"Muitas universidades e cidades têm sessões abertas de observação do céu, várias gratuitas.",p:["Procure observatórios e planetários próximos","Veja a agenda de observação pública","Leve suas perguntas anotadas"],tempo:"uma noite"},
+
+  {c:"jogos",t:"estudar",titulo:"A história do xadrez",d:"Do chaturanga indiano ao xadrez moderno: como as peças e as regras mudaram ao longo de 1.500 anos.",p:["Leia sobre o chaturanga","Descubra por que a rainha ficou tão poderosa","Jogue uma partida com as regras antigas"],tempo:"1 h"},
+  {c:"jogos",t:"receita",titulo:"Pipoca em três sabores",d:"O petisco oficial da noite de jogos, em versões que vão além do sal.",p:["Estoure a pipoca na panela com óleo","Doce: manteiga, açúcar e canela","Salgada: parmesão e páprica defumada","Diferente: shoyu e gergelim"],tempo:"20 min"},
+  {c:"jogos",t:"projeto",titulo:"Seu próprio jogo de cartas",d:"Crie um jogo com 20 cartas de papel, regras simples e um tema que você ama.",p:["Defina o objetivo do jogo em uma frase","Desenhe 20 cartas em papel-cartão","Teste com alguém e ajuste as regras"],tempo:"2 h"},
+  {c:"jogos",t:"experiencia",titulo:"Noite de jogos com amigos",d:"Cada pessoa traz um jogo de tabuleiro ou cartas e ensina aos outros.",p:["Convide três ou quatro pessoas","Peça para cada uma trazer um jogo","Elejam o favorito da noite"],tempo:"uma noite"},
+
+  {c:"natureza",t:"estudar",titulo:"PANCs, as plantas comestíveis esquecidas",d:"Ora-pro-nóbis, taioba e peixinho são plantas comestíveis comuns no Brasil. Aprenda a reconhecê-las com segurança antes de colher qualquer coisa.",p:["Leia sobre cinco PANCs comuns","Aprenda as partes que se comem e as que não","Procure numa feira antes de tentar colher"],tempo:"1 h"},
+  {c:"natureza",t:"receita",titulo:"Refogado de ora-pro-nóbis",d:"A planta rica em proteína é tradicional em Minas Gerais e fácil de encontrar em feiras.",p:["Lave e pique as folhas","Refogue alho e cebola no azeite","Junte as folhas e cozinhe por 3 minutos","Sirva com angu ou arroz"],tempo:"20 min"},
+  {c:"natureza",t:"projeto",titulo:"Horta de temperos na janela",d:"Manjericão, cebolinha e hortelã crescem bem em vasos e ainda deixam a comida melhor.",p:["Escolha uma janela com pelo menos 4 h de sol","Plante três temperos em vasos com furo","Registre o crescimento no diário"],tempo:"1 h + cuidados"},
+  {c:"natureza",t:"experiencia",titulo:"Trilha com caderno",d:"Faça uma trilha ou vá a um parque e registre plantas, sons e bichos que encontrar pelo caminho.",p:["Escolha uma trilha fácil","Leve caderno e lápis","Desenhe três coisas que te chamaram atenção"],tempo:"meio dia"},
+
+  {c:"geral",t:"estudar",titulo:"Como a memória funciona",d:"Por que lembramos de algumas coisas e esquecemos outras, e técnicas como o palácio da memória que você pode testar hoje.",p:["Leia sobre memória de curto e longo prazo","Teste o palácio da memória com uma lista","Confira no dia seguinte o que ficou"],tempo:"1 h"},
+  {c:"geral",t:"projeto",titulo:"Cartas escritas à mão",d:"Escreva uma carta de papel para alguém importante e mande pelo correio.",p:["Escolha a pessoa","Escreva sem rascunho, do jeito que sair","Mande pelo correio e anote a data"],tempo:"45 min"},
+  {c:"geral",t:"experiencia",titulo:"Um dia analógico",d:"Passe uma manhã ou tarde inteira sem celular, com uma lista de coisas para fazer escrita no papel.",p:["Escolha o dia e avise quem precisa","Faça a lista de atividades à mão","Escreva no diário como foi"],tempo:"meio dia"},
+];
+
+const TYPE_LABEL = {estudar:"Para estudar", receita:"Receita", projeto:"Projeto", experiencia:"Experiência"};
+const STATUS = {comecando:"Começando", andamento:"Em andamento", pausado:"Pausado", concluido:"Concluído"};
+const ENTRY_LABEL = {descoberta:"Descoberta", reflexao:"Reflexão", desafio:"Desafio"};
+
+/* --------------------------------------------------------------- helpers */
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : (Date.now().toString(36) + Math.random().toString(36).slice(2,10)));
+const str = (v, max) => (typeof v === "string" ? v : "").trim().slice(0, max);
+const DAY = 86400000;
+const dayKey = t => { const d = new Date(t); return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate(); };
+const fmtDate = t => new Intl.DateTimeFormat("pt-BR",{day:"numeric",month:"short",year:"numeric"}).format(new Date(t));
+const fmtShort = t => new Intl.DateTimeFormat("pt-BR",{day:"numeric",month:"short"}).format(new Date(t));
+
+let toastT;
+function toast(msg){
+  const el = $("#toast"); el.textContent = msg; el.classList.add("show");
+  clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("show"), 2600);
+}
+function setNote(msg){ $("#syncNote").textContent = msg || ""; }
+
+/* ---------------------------------------------------------------- store */
+const COLS = ["interests","hobbies","entries"];
+const KEY = "nerdout:v1";
+const Store = {
+  data: {interests:new Map(), hobbies:new Map(), entries:new Map()},
+  loaded: true,
+  ok: true,
+  list(col){ return [...this.data[col].values()]; },
+  get(col,id){ return this.data[col].get(id); },
+  load(){
+    for(const c of COLS) this.data[c] = new Map();
+    try{
+      const raw = localStorage.getItem(KEY);
+      if(raw){
+        const obj = JSON.parse(raw);
+        for(const c of COLS) for(const it of (obj[c] || [])) if(it && it.id) this.data[c].set(it.id, it);
+      }
+      localStorage.setItem("nerdout:probe","1"); localStorage.removeItem("nerdout:probe");
+    }catch(e){
+      this.ok = false;
+      setNote("Este navegador não está deixando o Nerd Out guardar dados (modo anônimo ou bloqueio de armazenamento). Seus registros somem quando a página fechar.");
+    }
+  },
+  snapshot(){ const o = {}; for(const c of COLS) o[c] = this.list(c); return o; },
+  save(){
+    if(!this.ok) return;
+    try{ localStorage.setItem(KEY, JSON.stringify(this.snapshot())); }
+    catch(e){ toast("Não foi possível salvar: o armazenamento do navegador está cheio."); }
+  },
+  put(col, obj){
+    const clean = JSON.parse(JSON.stringify(obj));
+    this.data[col].set(clean.id, clean);
+    this.save(); onData();
+  },
+  remove(col, id){
+    this.data[col].delete(id);
+    this.save(); onData();
+  },
+};
+// Mantém abas abertas ao mesmo tempo em sincronia
+window.addEventListener("storage", e => { if(e.key === KEY){ Store.load(); onData(); } });
+
+/* --------------------------------------------------------- routing/nav */
+const VIEWS = ["hoje","interesses","hobbies","diario"];
+function route(){
+  const h = location.hash.replace("#","");
+  const v = VIEWS.includes(h) ? h : "hoje";
+  for(const name of VIEWS) $("#v-" + name).classList.toggle("on", name === v);
+  document.querySelectorAll(".tabs a").forEach(a => {
+    if(a.getAttribute("href") === "#" + v) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
+  });
+}
+window.addEventListener("hashchange", () => { route(); window.scrollTo(0,0); });
+
+function fillSelects(){
+  const opts = CATS.map(c => `<option value="${c.id}">${esc(c.ic + " " + c.nome)}</option>`).join("");
+  const pick = `<option value="" disabled selected>Escolha uma</option>`;
+  $("#intCat").innerHTML = pick + opts; $("#intCat").required = true;
+  $("#hobCat").innerHTML = pick + opts; $("#hobCat").required = true;
+  $("#entCat").innerHTML = `<option value="">Sem categoria</option>` + opts;
+  $("#intIdeas").innerHTML = IDEAS.map(([n,c]) => `<button type="button" class="chip" data-idea="${esc(n)}" data-cat="${c}">${esc(n)}</button>`).join("");
+}
+
+/* ------------------------------------------------------------- stats */
+function renderStats(){
+  const el = $("#stats");
+  if(!Store.loaded){ el.textContent = ""; return; }
+  const since = Date.now() - 7*DAY;
+  let minutes = 0; const days = new Set();
+  for(const e of Store.list("entries")){
+    days.add(dayKey(e.createdAt));
+    if(e.type === "desafio" && e.createdAt >= since) minutes += Number(e.minutes) || 0;
+  }
+  for(const h of Store.list("hobbies")) for(const l of (h.log || [])){
+    days.add(dayKey(l.at));
+    if(l.at >= since) minutes += Number(l.minutes) || 0;
+  }
+  let streak = 0; let d = Date.now();
+  if(!days.has(dayKey(d))) d -= DAY;
+  while(days.has(dayKey(d))){ streak++; d -= DAY; }
+  const active = Store.list("hobbies").filter(h => h.status === "andamento" || h.status === "comecando").length;
+
+  if(!minutes && !streak && !active){
+    el.innerHTML = "Nada registrado ainda. O primeiro desafio leva cinco minutos.";
+    return;
+  }
+  const parts = [];
+  parts.push(minutes
+    ? `Nos últimos 7 dias você trocou <strong>${minutes} ${minutes === 1 ? "minuto" : "minutos"}</strong> de tela por coisas suas.`
+    : `Nenhum minuto registrado nos últimos 7 dias.`);
+  if(streak > 1) parts.push(`Você registra algo há <strong>${streak} dias</strong> seguidos.`);
+  if(active) parts.push(`<strong>${active}</strong> ${active === 1 ? "hobby em andamento" : "hobbies em andamento"}.`);
+  el.innerHTML = parts.join(" ");
+}
+
+/* ----------------------------------------------------------- challenge */
+const ch = {state:"idle", item:null, minutes:15, remaining:0, endAt:0, timer:null, recent:[]};
+
+function pickLocal(){
+  const userCats = new Set(Store.list("interests").map(i => i.category).concat(Store.list("hobbies").map(h => h.category)));
+  let pool = LOCAL_CHALLENGES.filter(c => c.m <= ch.minutes && (userCats.has(c.c) || c.c === "geral"));
+  const preferred = pool.filter(c => c.c !== "geral" && !ch.recent.includes(c.t));
+  if(preferred.length) pool = preferred;
+  else pool = pool.filter(c => !ch.recent.includes(c.t));
+  if(!pool.length) pool = LOCAL_CHALLENGES.filter(c => c.m <= ch.minutes);
+  const c = pool[Math.floor(Math.random()*pool.length)];
+  return {titulo:c.t, instrucao:c.i, material:c.mat || "", categoria:c.c === "geral" ? "" : c.c};
+}
+
+function askChallenge(){
+  stopTimer();
+  const item = pickLocal();
+  ch.recent = [item.titulo, ...ch.recent].slice(0,6);
+  ch.item = item; ch.state = "shown";
+  $("#askChallenge").textContent = "Outro desafio";
+  renderChallenge(true);
+}
+
+function stopTimer(){ clearInterval(ch.timer); ch.timer = null; }
+function fmtClock(ms){
+  const s = Math.max(0, Math.ceil(ms/1000));
+  return String(Math.floor(s/60)).padStart(2,"0") + ":" + String(s%60).padStart(2,"0");
+}
+function startTimer(){
+  ch.endAt = Date.now() + ch.remaining;
+  ch.state = "running"; renderChallenge();
+  stopTimer();
+  ch.timer = setInterval(() => {
+    ch.remaining = ch.endAt - Date.now();
+    const t = $("#chClock"); if(t) t.textContent = fmtClock(ch.remaining);
+    if(ch.remaining <= 0){ stopTimer(); ch.remaining = 0; ch.state = "done"; renderChallenge(); toast("Tempo! Conta como foi."); }
+  }, 500);
+}
+
+function renderChallenge(animate){
+  const box = $("#challenge");
+  if(ch.state === "idle"){
+    box.className = "challenge empty";
+    box.innerHTML = `<p class="kicker">Seu desafio aparece aqui</p><p class="instr" style="font-family:var(--serif)">Escolha quanto tempo você tem e peça um desafio. Ele vem pensado a partir dos seus interesses.</p>`;
+    return;
+  }
+  box.className = "challenge" + (animate ? " land" : "");
+  if(ch.state === "loading"){
+    box.innerHTML = `<p class="kicker">Procurando um desafio de ${ch.minutes} min…</p><h3>Um segundo.</h3>`;
+    return;
+  }
+  const it = ch.item;
+  const cat = it.categoria ? `<span>${esc(catLabel(it.categoria))}</span>` : "";
+  const head = `<p class="kicker">${ch.minutes} min ${cat ? "&nbsp;" + cat : ""}</p><h3>${esc(it.titulo)}</h3>`;
+  if(ch.state === "shown"){
+    box.innerHTML = head +
+      `<p class="instr">${esc(it.instrucao)}</p>` +
+      (it.material ? `<p class="mat"><b>Você vai precisar:</b> ${esc(it.material)}</p>` : "") +
+      `<div class="row"><button class="btn on-hl" data-act="ch-start">Começar ${ch.minutes} min</button>
+       <button class="btn on-hl ghost" data-act="ch-other">Outro</button></div>`;
+  } else if(ch.state === "running" || ch.state === "paused"){
+    const running = ch.state === "running";
+    box.innerHTML = head +
+      `<p class="clock" id="chClock" aria-label="Tempo restante">${fmtClock(ch.remaining)}</p>` +
+      `<p class="instr">${esc(it.instrucao)}</p>` +
+      `<div class="row"><button class="btn on-hl" data-act="ch-finish">Concluí</button>
+       <button class="btn on-hl ghost" data-act="${running ? "ch-pause" : "ch-resume"}">${running ? "Pausar" : "Continuar"}</button>
+       <button class="btn on-hl ghost" data-act="ch-quit">Desistir</button></div>`;
+  } else if(ch.state === "done"){
+    box.innerHTML = head +
+      `<p class="instr">Mandou bem. Quer guardar como foi?</p>
+       <label class="sr" for="chNote">Como foi o desafio</label>
+       <textarea id="chNote" maxlength="2000" placeholder="O que você fez, aprendeu ou percebeu"></textarea>
+       <div class="row"><button class="btn on-hl" data-act="ch-save">Salvar no diário</button>
+       <button class="btn on-hl ghost" data-act="ch-discard">Não salvar</button></div>`;
+  }
+}
+
+/* --------------------------------------------------------- suggestions */
+let suggType = "tudo";
+let suggCat = "";
+let suggestions = [];
+let shown = [];
+
+function shuffle(a){ for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
+
+function generateSuggestions(){
+  const userCats = new Set(Store.list("interests").map(i => i.category).concat(Store.list("hobbies").map(h => h.category)));
+  userCats.delete("outro");
+  const used = new Set(Store.list("entries").map(e => e.title).concat(Store.list("hobbies").map(h => h.name)));
+  let pool = SUGG_LIB.filter(s => {
+    if(suggType !== "tudo" && s.t !== suggType) return false;
+    if(suggCat) return s.c === suggCat || s.c === "geral";
+    return !userCats.size || userCats.has(s.c) || s.c === "geral";
+  }).filter(s => !used.has(s.titulo));
+  if(!pool.length && !suggCat && userCats.size){
+    pool = SUGG_LIB.filter(s => (suggType === "tudo" || s.t === suggType) && !used.has(s.titulo));
+  }
+  // Prioriza o que ainda não apareceu nesta visita
+  const fresh = pool.filter(s => !shown.includes(s.titulo));
+  const base = shuffle(fresh.length >= 3 ? fresh : pool.slice());
+  let pick = [];
+  if(suggType === "tudo"){
+    for(const t of ["estudar","receita","projeto","experiencia"]){ const s = base.find(x => x.t === t && !pick.includes(x)); if(s) pick.push(s); }
+  }
+  for(const s of base){ if(pick.length >= 6) break; if(!pick.includes(s)) pick.push(s); }
+  shuffle(pick);
+  shown = [...pick.map(s => s.titulo), ...shown].slice(0, 30);
+  suggestions = pick.map(s => ({tipo:s.t, titulo:s.titulo, descricao:s.d, passos:s.p, tempo:s.tempo, categoria:s.c === "geral" ? "" : s.c}));
+  renderSuggestions();
+  updateSuggHint();
+}
+
+function renderSuggestions(){
+  const grid = $("#suggGrid");
+  grid.innerHTML = suggestions.map((s, idx) => {
+    const stepsLabel = s.tipo === "receita" ? "Ingredientes e preparo" : "Primeiros passos";
+    return `<article class="sugg">
+      <span class="type t-${esc(s.tipo)}">${esc(TYPE_LABEL[s.tipo] || "Sugestão")}</span>
+      <h3>${esc(s.titulo)}</h3>
+      <p class="desc">${esc(s.descricao)}</p>
+      ${s.passos.length ? `<div><p style="font-weight:700;font-size:.9rem">${stepsLabel}</p><ul>${s.passos.map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>` : ""}
+      <p class="meta">${[s.tempo ? "Tempo: " + esc(s.tempo) : "", s.categoria ? esc(catLabel(s.categoria)) : ""].filter(Boolean).join("&ensp;")}</p>
+      <div class="row">
+        <button class="btn small" data-act="sg-save" data-i="${idx}" ${s.saved ? "disabled" : ""}>${s.saved ? "Salva no diário" : "Salvar no diário"}</button>
+        <button class="btn small ghost" data-act="sg-hobby" data-i="${idx}" ${s.started ? "disabled" : ""}>${s.started ? "Virou hobby" : "Começar como hobby"}</button>
+      </div>
+    </article>`;
+  }).join("");
+}
+
+function updateSuggHint(){
+  const st = $("#suggStatus");
+  if(suggCat){
+    st.innerHTML = `Mostrando sugestões de ${esc(catLabel(suggCat))}. <button class="linkish" data-act="sg-all">Ver de todos os interesses</button>`;
+  } else if(!suggestions.length){
+    st.textContent = "Você já salvou todas as sugestões desse tipo. Adicione novos interesses ou escolha outro tipo.";
+  } else if(!Store.list("interests").length){
+    st.innerHTML = `Dica: <a href="#interesses" style="color:inherit">cadastre seus interesses</a> para as sugestões ficarem com a sua cara.`;
+  } else {
+    st.textContent = "";
+  }
+}
+
+/* ----------------------------------------------------------- interests */
+function renderInterests(){
+  const box = $("#intList");
+  if(!Store.loaded){ box.innerHTML = `<p class="status">Carregando seus interesses…</p>`; return; }
+  const items = Store.list("interests").sort((a,b) => b.createdAt - a.createdAt);
+  if(!items.length){
+    box.innerHTML = `<div class="empty-state"><strong>Nenhum interesse ainda.</strong> Comece com algo que você sempre quis entender melhor, ou toque numa das ideias acima.</div>`;
+    return;
+  }
+  const groups = CATS.map(c => ({c, list:items.filter(i => (i.category || "outro") === c.id)})).filter(g => g.list.length);
+  box.innerHTML = groups.map(g => `<div class="cat-group"><p>${esc(g.c.ic + " " + g.c.nome)}</p><div class="interest-grid">` +
+    g.list.map(i => `<div class="item">
+      <div class="item-top"><h3>${esc(i.name)}</h3>
+        <button class="btn small danger" data-act="int-del" data-id="${esc(i.id)}" aria-label="Remover ${esc(i.name)}">Remover</button></div>
+      ${i.note ? `<p class="sub">${esc(i.note)}</p>` : ""}
+      <div class="row" style="margin-top:.7rem">
+        <button class="btn small ghost" data-act="int-sugg" data-id="${esc(i.id)}">Sugestões sobre isso</button>
+      </div>
+    </div>`).join("") + `</div></div>`).join("");
+}
+
+/* ------------------------------------------------------------- hobbies */
+let hobFilter = "ativos";
+function renderHobbies(){
+  const box = $("#hobList");
+  if(!Store.loaded){ box.innerHTML = `<p class="status">Carregando seus hobbies…</p>`; return; }
+  const all = Store.list("hobbies");
+  const items = all.filter(h => hobFilter === "ativos" ? (h.status === "andamento" || h.status === "comecando") : h.status === hobFilter)
+    .sort((a,b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+  if(!items.length){
+    const msg = hobFilter === "ativos"
+      ? (all.length ? "Nenhum hobby ativo agora. Retome um pausado ou comece algo novo." : "<strong>Nenhum hobby ainda.</strong> Registre algo que você já pratica ou transforme uma sugestão em hobby.")
+      : hobFilter === "pausado" ? "Nada pausado. Bom sinal." : "Nenhum hobby concluído ainda.";
+    box.innerHTML = `<div class="empty-state">${msg}</div>`;
+    return;
+  }
+  box.innerHTML = `<div class="hobby-grid">` + items.map(h => {
+    const log = h.log || [];
+    const total = log.reduce((s,l) => s + (Number(l.minutes) || 0), 0);
+    const recent = log.slice(-3).reverse();
+    const statusOpts = Object.entries(STATUS).map(([k,v]) => `<option value="${k}" ${h.status === k ? "selected" : ""}>${v}</option>`).join("");
+    return `<article class="item">
+      <div class="item-top">
+        <div><h3>${esc(h.name)}</h3><p class="sub">${esc(catLabel(h.category))}</p></div>
+        <span class="badge ${esc(h.status)}">${esc(STATUS[h.status] || "")}</span>
+      </div>
+      <p class="sub" style="margin-top:.5rem">${log.length ? `${log.length} ${log.length === 1 ? "sessão" : "sessões"}${total ? `, ${total} min no total` : ""}. Última: ${fmtShort(log[log.length-1].at)}` : "Nenhuma sessão registrada ainda."}</p>
+      ${h.nextStep ? `<div class="next"><b>Próximo passo</b>${esc(h.nextStep)}</div>` : ""}
+      ${recent.length ? `<div class="log">${recent.map(l => `<p>${fmtShort(l.at)}${l.minutes ? ", " + Number(l.minutes) + " min" : ""}${l.note ? `: <span>${esc(l.note)}</span>` : ""}</p>`).join("")}</div>` : ""}
+      <div class="hobby-actions">
+        <button class="btn small" data-act="hob-log" data-id="${esc(h.id)}">Registrar sessão</button>
+        <label class="sr" for="st-${esc(h.id)}">Status</label>
+        <select id="st-${esc(h.id)}" data-act="hob-status" data-id="${esc(h.id)}">${statusOpts}</select>
+        <button class="btn small danger" data-act="hob-del" data-id="${esc(h.id)}">Remover</button>
+      </div>
+    </article>`;
+  }).join("") + `</div>`;
+}
+
+/* ------------------------------------------------------------- entries */
+let entType = "reflexao", entFilter = "tudo";
+function renderEntries(){
+  const box = $("#entList");
+  if(!Store.loaded){ box.innerHTML = `<p class="status">Carregando seu diário…</p>`; return; }
+  const q = $("#entSearch").value.trim().toLowerCase();
+  const all = Store.list("entries");
+  const items = all
+    .filter(e => entFilter === "tudo" || e.type === entFilter)
+    .filter(e => !q || [e.title, e.body, e.detail, ...(e.steps || [])].join(" ").toLowerCase().includes(q))
+    .sort((a,b) => b.createdAt - a.createdAt);
+  if(!items.length){
+    box.innerHTML = `<div class="empty-state">${all.length ? "Nada encontrado com esse filtro." : "<strong>Seu diário está em branco.</strong> Escreva uma reflexão, salve uma sugestão ou complete um desafio para começar."}</div>`;
+    return;
+  }
+  box.innerHTML = `<div class="list">` + items.map(e => `<article class="item">
+    <div class="item-top">
+      <div>
+        <p class="sub"><span class="etype">${esc(ENTRY_LABEL[e.type] || "")}</span>&ensp;${fmtDate(e.createdAt)}${e.category ? "&ensp;" + esc(catLabel(e.category)) : ""}${e.type === "desafio" && e.minutes ? `&ensp;${Number(e.minutes)} min longe da tela` : ""}</p>
+        ${e.title ? `<h3 style="margin-top:.3rem">${esc(e.title)}</h3>` : ""}
+      </div>
+      <button class="btn small danger" data-act="ent-del" data-id="${esc(e.id)}">Apagar</button>
+    </div>
+    ${e.detail ? `<p class="sub" style="margin-top:.4rem">${esc(e.detail)}</p>` : ""}
+    ${e.body ? `<p class="body">${esc(e.body)}</p>` : ""}
+    ${(e.steps && e.steps.length) ? `<ul>${e.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ul>` : ""}
+  </article>`).join("") + `</div>`;
+}
+
+function onData(){
+  renderStats(); renderInterests(); renderHobbies(); renderEntries(); updateSuggHint();
+}
+
+/* ------------------------------------------------------------ actions */
+function armDelete(btn, run){
+  if(btn.dataset.armed === "1"){ run(); return; }
+  btn.dataset.armed = "1"; const old = btn.textContent; btn.textContent = "Confirmar";
+  setTimeout(() => { if(btn.isConnected){ btn.dataset.armed = ""; btn.textContent = old; } }, 3500);
+}
+
+let sessHobbyId = null;
+function openSession(id){
+  const h = Store.get("hobbies", id); if(!h) return;
+  sessHobbyId = id;
+  $("#sessSub").textContent = h.name;
+  $("#sessMin").value = ""; $("#sessNote").value = ""; $("#sessNext").value = h.nextStep || "";
+  $("#sessDlg").showModal();
+  setTimeout(() => $("#sessMin").focus(), 30);
+}
+
+document.addEventListener("click", ev => {
+  const t = ev.target.closest("button, [data-act]");
+  if(!t) return;
+
+  if(t.closest("#timePick") && t.dataset.min){
+    ch.minutes = Number(t.dataset.min);
+    document.querySelectorAll("#timePick .chip").forEach(b => b.setAttribute("aria-pressed", b === t ? "true" : "false"));
+    if(ch.state === "shown"){ renderChallenge(); }
+    return;
+  }
+  if(t.closest("#suggType") && t.dataset.t){
+    suggType = t.dataset.t;
+    document.querySelectorAll("#suggType .chip").forEach(b => b.setAttribute("aria-pressed", b === t ? "true" : "false"));
+    generateSuggestions(); return;
+  }
+  if(t.closest("#hobFilter") && t.dataset.s){
+    hobFilter = t.dataset.s;
+    document.querySelectorAll("#hobFilter .chip").forEach(b => b.setAttribute("aria-pressed", b === t ? "true" : "false"));
+    renderHobbies(); return;
+  }
+  if(t.closest("#entFilter") && t.dataset.f){
+    entFilter = t.dataset.f;
+    document.querySelectorAll("#entFilter .chip").forEach(b => b.setAttribute("aria-pressed", b === t ? "true" : "false"));
+    renderEntries(); return;
+  }
+  if(t.closest("#entType") && t.dataset.t){
+    entType = t.dataset.t;
+    document.querySelectorAll("#entType button").forEach(b => b.setAttribute("aria-pressed", b === t ? "true" : "false"));
+    $("#entBodyLabel").textContent = entType === "reflexao" ? "O que passou pela sua cabeça?" : "O que você descobriu?";
+    $("#promptBtn").hidden = entType !== "reflexao";
+    return;
+  }
+  if(t.dataset.idea){
+    $("#intName").value = t.dataset.idea; $("#intCat").value = t.dataset.cat; $("#intNote").focus(); return;
+  }
+
+  const act = t.dataset.act, id = t.dataset.id;
+  switch(act){
+    case "ch-start": ch.remaining = ch.minutes*60000; startTimer(); break;
+    case "ch-other": askChallenge(); break;
+    case "ch-pause": stopTimer(); ch.remaining = ch.endAt - Date.now(); ch.state = "paused"; renderChallenge(); break;
+    case "ch-resume": startTimer(); break;
+    case "ch-quit": stopTimer(); ch.state = "shown"; renderChallenge(); break;
+    case "ch-finish": stopTimer(); ch.remaining = Math.max(0, ch.endAt - Date.now()); ch.state = "done"; renderChallenge(); setTimeout(() => $("#chNote")?.focus(), 30); break;
+    case "ch-save": {
+      const spent = Math.max(1, Math.round((ch.minutes*60000 - ch.remaining)/60000));
+      Store.put("entries", {id:uid(), type:"desafio", title:ch.item.titulo, detail:ch.item.instrucao,
+        body:str($("#chNote")?.value, 2000), category:ch.item.categoria || "", minutes:spent, createdAt:Date.now()});
+      toast(`${spent} min longe da tela, salvos no diário.`);
+      ch.state = "idle"; ch.item = null; $("#askChallenge").textContent = "Me dá um desafio"; renderChallenge();
+      break;
+    }
+    case "ch-discard": ch.state = "idle"; ch.item = null; $("#askChallenge").textContent = "Me dá um desafio"; renderChallenge(); break;
+
+    case "sg-save": {
+      const s = suggestions[Number(t.dataset.i)]; if(!s || s.saved) return;
+      Store.put("entries", {id:uid(), type:"descoberta", title:s.titulo, body:s.descricao, steps:s.passos,
+        detail:[TYPE_LABEL[s.tipo], s.tempo ? "Tempo: " + s.tempo : ""].filter(Boolean).join(". "),
+        category:s.categoria || "", createdAt:Date.now()});
+      s.saved = true; renderSuggestions(); toast("Salva no diário."); break;
+    }
+    case "sg-hobby": {
+      const s = suggestions[Number(t.dataset.i)]; if(!s || s.started) return;
+      const now = Date.now();
+      Store.put("hobbies", {id:uid(), name:s.titulo, category:s.categoria || "outro", status:"comecando",
+        nextStep:s.passos[0] || "", log:[], createdAt:now, updatedAt:now});
+      s.started = true; renderSuggestions(); toast("Novo hobby em Hobbies."); break;
+    }
+
+    case "int-del": armDelete(t, () => Store.remove("interests", id)); break;
+    case "int-sugg": {
+      const i = Store.get("interests", id); if(!i) return;
+      suggCat = i.category || "";
+      location.hash = "#hoje";
+      generateSuggestions();
+      setTimeout(() => $("#suggestions").scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"}), 60);
+      break;
+    }
+    case "sg-all": suggCat = ""; generateSuggestions(); break;
+
+    case "hob-log": openSession(id); break;
+    case "hob-del": armDelete(t, () => Store.remove("hobbies", id)); break;
+    case "ent-del": armDelete(t, () => Store.remove("entries", id)); break;
+  }
+});
+
+document.addEventListener("change", ev => {
+  const t = ev.target;
+  if(t.dataset && t.dataset.act === "hob-status"){
+    const h = Store.get("hobbies", t.dataset.id); if(!h) return;
+    Store.put("hobbies", {...h, status:t.value, updatedAt:Date.now()});
+  }
+});
+
+$("#askChallenge").addEventListener("click", askChallenge);
+$("#genSugg").addEventListener("click", generateSuggestions);
+$("#entSearch").addEventListener("input", renderEntries);
+
+$("#promptBtn").addEventListener("click", () => {
+  const cur = $("#entTitle").value;
+  let p; do { p = PROMPTS[Math.floor(Math.random()*PROMPTS.length)]; } while(p === cur && PROMPTS.length > 1);
+  $("#entTitle").value = p; $("#entBody").focus();
+});
+
+$("#intForm").addEventListener("submit", ev => {
+  ev.preventDefault();
+  const name = str($("#intName").value, 80); if(!name) return;
+  const dup = Store.list("interests").some(i => i.name.toLowerCase() === name.toLowerCase());
+  if(dup){ toast("Esse interesse já está na lista."); return; }
+  Store.put("interests", {id:uid(), name, category:$("#intCat").value, note:str($("#intNote").value, 200), createdAt:Date.now()});
+  ev.target.reset(); $("#intName").focus(); toast("Interesse adicionado.");
+});
+
+$("#hobForm").addEventListener("submit", ev => {
+  ev.preventDefault();
+  const name = str($("#hobName").value, 80); if(!name) return;
+  const now = Date.now();
+  Store.put("hobbies", {id:uid(), name, category:$("#hobCat").value, status:"comecando", nextStep:str($("#hobNext").value,160), log:[], createdAt:now, updatedAt:now});
+  ev.target.reset(); toast("Hobby começado.");
+  if(hobFilter !== "ativos"){ hobFilter = "ativos"; document.querySelectorAll("#hobFilter .chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.s === "ativos" ? "true" : "false")); renderHobbies(); }
+});
+
+$("#entForm").addEventListener("submit", ev => {
+  ev.preventDefault();
+  const body = $("#entBody").value.trim().slice(0,6000); if(!body) return;
+  Store.put("entries", {id:uid(), type:entType, title:str($("#entTitle").value,100), body, category:$("#entCat").value, createdAt:Date.now()});
+  $("#entTitle").value = ""; $("#entBody").value = ""; toast("Salvo no diário.");
+});
+
+$("#sessCancel").addEventListener("click", () => $("#sessDlg").close());
+$("#sessForm").addEventListener("submit", ev => {
+  ev.preventDefault();
+  const h = Store.get("hobbies", sessHobbyId); if(!h){ $("#sessDlg").close(); return; }
+  const minutes = Math.max(0, Math.min(1440, Math.round(Number($("#sessMin").value) || 0)));
+  const note = str($("#sessNote").value, 1000);
+  const log = [...(h.log || []), {at:Date.now(), minutes, note}].slice(-200);
+  Store.put("hobbies", {...h, log, nextStep:str($("#sessNext").value,160),
+    status: h.status === "comecando" || h.status === "pausado" ? "andamento" : h.status, updatedAt:Date.now()});
+  $("#sessDlg").close(); toast("Sessão registrada.");
+});
+
+/* ------------------------------------------------------------- backup */
+$("#exportBtn").addEventListener("click", () => {
+  const data = {app:"nerd-out", version:1, exportedAt:new Date().toISOString(), ...Store.snapshot()};
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  const d = new Date();
+  a.href = url; a.download = `nerd-out-backup-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  toast("Backup baixado.");
+});
+$("#importBtn").addEventListener("click", () => $("#importFile").click());
+$("#importFile").addEventListener("change", async ev => {
+  const file = ev.target.files && ev.target.files[0]; ev.target.value = "";
+  if(!file) return;
+  try{
+    const obj = JSON.parse(await file.text());
+    if(!obj || obj.app !== "nerd-out") throw new Error("formato");
+    let n = 0;
+    for(const c of COLS) for(const it of (Array.isArray(obj[c]) ? obj[c] : [])){
+      if(it && typeof it.id === "string"){ Store.data[c].set(it.id, it); n++; }
+    }
+    Store.save(); onData();
+    toast(n ? `Backup restaurado: ${n} registros.` : "O backup estava vazio.");
+  }catch(e){
+    toast("Esse arquivo não é um backup do Nerd Out.");
+  }
+});
+
+/* ---------------------------------------------------------------- boot */
+fillSelects();
+Store.load();
+route();
+renderChallenge();
+onData();
+generateSuggestions();
+})();
+</script>
+</body>
+</html>
